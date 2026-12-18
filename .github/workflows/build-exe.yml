@@ -1,0 +1,23 @@
+name: build-exe
+on: [workflow_dispatch]
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+      - name: Install deps
+        run: |
+          python -m pip install --upgrade pip
+          pip install pillow "paddlepaddle==2.6.2" "paddleocr==2.7.3" numpy pyinstaller
+      - name: Build exe
+        shell: pwsh
+        run: |
+          pyinstaller -D -n douyin_guaji --collect-all paddleocr --collect-all paddle --collect-all pyclipper --collect-all skimage --collect-all scipy douyin_guaji.py
+          Get-ChildItem -Filter "config*.json" | Copy-Item -Destination dist\douyin_guaji -Force
+      - uses: actions/upload-artifact@v4
+        with:
+          name: douyin_guaji-exe
+          path: dist/douyin_guaji
