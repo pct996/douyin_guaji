@@ -1,4 +1,4 @@
- build-exe
+name: build-exe
 on: [workflow_dispatch]
 jobs:
   build:
@@ -21,4 +21,5 @@ jobs:
         with:
           name: douyin_guaji-exe
           path: dist/douyin_guaji
+
 
