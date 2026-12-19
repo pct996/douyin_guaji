@@ -11,15 +11,14 @@ jobs:
       - name: Install deps
         run: |
           python -m pip install --upgrade pip
-          pip install pillow "paddlepaddle==2.6.2" "paddleocr==2.7.3" "numpy==1.26.4" imgaug imageio shapely matplotlib six pyinstaller
+          pip install pillow "paddlepaddle==2.6.2" "paddleocr==2.7.3" "numpy==1.26.4" imgaug imageio shapely matplotlib six lmdb rapidfuzz tqdm python-docx pyyaml requests pyinstaller
       - name: Build exe
         shell: pwsh
         run: |
-          pyinstaller -D -n douyin_guaji --collect-all paddleocr --collect-all paddle --collect-all pyclipper --collect-all skimage --collect-all scipy --collect-all imgaug --collect-all imageio --collect-all shapely --collect-all matplotlib --hidden-import imghdr --hidden-import six --hidden-import cv2 douyin_guaji.py
+          pyinstaller -D -n douyin_guaji --collect-all paddleocr --collect-all paddle --collect-all pyclipper --collect-all skimage --collect-all scipy --collect-all imgaug --collect-all imageio --collect-all shapely --collect-all matplotlib --collect-all lmdb --collect-all rapidfuzz --collect-all docx --collect-all yaml --collect-all tqdm --hidden-import imghdr --hidden-import six --hidden-import cv2 --hidden-import lmdb douyin_guaji.py
           Get-ChildItem -Filter "config*.json" | Copy-Item -Destination dist\douyin_guaji -Force
       - uses: actions/upload-artifact@v4
         with:
           name: douyin_guaji-exe
           path: dist/douyin_guaji
-
 
